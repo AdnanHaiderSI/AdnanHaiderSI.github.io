@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Adnan Haider (乐文) - Homepage</title>
+  <meta name="description" content="ML researcher in medical generative AI at UESTC. Ex-Senior Software Engineer.">
+  <meta property="og:title" content="Adnan Haider (乐文)">
+  <meta property="og:description" content="ML researcher in medical generative AI at UESTC. Ex-Senior Software Engineer.">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <style>
+    :root {
+      --text: #494e52;
+      --heading: #313537;
+      --muted: #7a8288;
+      --link: #2f7dbd;
+      --link-hover: #1d5a8c;
+      --border: #f2f3f3;
+      --line: #e6e8ea;
+      --bg-soft: #f8f9fa;
+      --accent: #6f777d;
+      --nav-h: 56px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h) + 16px); }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Lucida Grande", Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--text);
+      background: #fff;
+    }
+    a { color: var(--link); text-decoration: none; }
+    a:hover { color: var(--link-hover); text-decoration: underline; }
+    strong { color: var(--heading); }
+
+    /* ---------- Top navigation ---------- */
+    .masthead {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 20;
+      height: var(--nav-h);
+      background: rgba(255,255,255,.96);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(6px);
+    }
+    .masthead__inner {
+      max-width: 1280px; margin: 0 auto; height: 100%;
+      display: flex; align-items: center; gap: 4px;
+      padding: 0 24px; overflow-x: auto; white-space: nowrap;
+      scrollbar-width: none;
+    }
+    .masthead__inner::-webkit-scrollbar { display: none; }
+    .masthead a {
+      color: var(--accent); font-size: 15px; padding: 6px 10px; border-radius: 4px;
+    }
+    .masthead a:hover, .masthead a.active { color: var(--heading); background: var(--bg-soft); text-decoration: none; }
+    .masthead a.home { font-weight: 700; font-size: 18px; color: var(--heading); margin-right: 12px; }
+
+    /* ---------- Layout ---------- */
+    #main {
+      max-width: 1280px; margin: 0 auto;
+      padding: calc(var(--nav-h) + 32px) 24px 48px;
+      display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 48px;
+    }
+
+    /* ---------- Sidebar ---------- */
+    .sidebar { position: sticky; top: calc(var(--nav-h) + 32px); align-self: start; }
+    .author__avatar img {
+      width: 175px; height: 175px; border-radius: 50%; object-fit: cover;
+      border: 1px solid var(--line); padding: 4px; background: #fff; display: block;
+    }
+    .author__name { margin: 16px 0 2px; font-size: 22px; color: var(--heading); }
+    .author__bio { margin: 0 0 14px; color: var(--muted); font-size: 14px; }
+    .author__urls { list-style: none; margin: 0; padding: 0; font-size: 14px; }
+    .author__urls li { display: flex; align-items: flex-start; gap: 8px; padding: 3px 0; }
+    .author__urls li.tagline { display: block; margin-bottom: 8px; color: var(--text); }
+    .author__urls a { color: var(--text); }
+    .author__urls a:hover { color: var(--link); }
+    .ico { width: 16px; height: 16px; flex: 0 0 16px; margin-top: 3px; fill: currentColor; color: var(--accent); }
+
+    /* ---------- Content ---------- */
+    .page__content { min-width: 0; }
+    .page__content p { margin: 0 0 1em; }
+    h1.section {
+      font-size: 24px; color: var(--heading); margin: 2.2em 0 .7em;
+      padding-bottom: .4em; border-bottom: 1px solid var(--line);
+    }
+    h2.sub { font-size: 19px; color: var(--heading); margin: 1.4em 0 .6em; }
+    ul.plain { padding-left: 1.25em; margin: 0 0 1em; }
+    ul.plain li { margin: .25em 0; }
+    em.date { font-style: italic; color: var(--muted); }
+    code.venue {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13px; background: var(--bg-soft); border: 1px solid var(--line);
+      border-radius: 4px; padding: 1px 6px; color: var(--heading);
+    }
+    .badges { display: inline-flex; gap: 6px; vertical-align: middle; }
+
+    /* ---------- Paper / project boxes (template style) ---------- */
+    .paper-box {
+      display: flex; gap: 2em; padding: 1.6em 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .paper-box:last-of-type { border-bottom: 0; }
+    .paper-box-image { flex: 0 0 300px; max-width: 300px; }
+    .paper-box-image > div { position: relative; }
+    .paper-thumb {
+      width: 100%; aspect-ratio: 16 / 9; border-radius: 6px;
+      box-shadow: 3px 3px 8px rgba(0,0,0,.18);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+      color: #fff; font-weight: 700; font-size: 20px; line-height: 1.25; padding: 18px;
+    }
+    .paper-thumb small { display: block; font-weight: 400; font-size: 13px; opacity: .85; margin-top: 6px; }
+    .badge {
+      position: absolute; top: -8px; left: -8px; z-index: 1;
+      background: #00369f; color: #fff; font-size: 12px; font-weight: 600;
+      padding: 3px 9px; border-radius: 3px; box-shadow: 1px 1px 4px rgba(0,0,0,.25);
+    }
+    .paper-box-text { flex: 1; min-width: 0; }
+    .paper-box-text p { margin: 0 0 .6em; }
+    .paper-box-text ul { padding-left: 1.2em; margin: .4em 0 0; }
+    .paper-box-text li { margin: .2em 0; }
+    .paper-title { font-weight: 600; }
+
+    /* ---------- Experience ---------- */
+    .exp { display: flex; gap: 16px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--border); }
+    .exp:last-child { border-bottom: 0; }
+    .exp-logo {
+      width: 52px; height: 52px; flex: 0 0 52px; border-radius: 10px; overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; color: #fff; font-size: 16px; border: 1px solid var(--line); background: #fff;
+    }
+    .exp-logo img { width: 100%; height: 100%; object-fit: contain; }
+    .exp-body { flex: 1; min-width: 0; }
+    .exp-role { font-weight: 600; color: var(--heading); }
+    .exp-meta { font-size: 14px; color: var(--muted); }
+    .exp-date { font-size: 14px; color: var(--muted); font-style: italic; white-space: nowrap; }
+
+    /* ---------- App projects ---------- */
+    .apps { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+    .app {
+      display: flex; gap: 12px; padding: 12px; border: 1px solid var(--line); border-radius: 8px;
+      transition: box-shadow .15s, transform .15s;
+    }
+    .app:hover { box-shadow: 0 4px 14px rgba(0,0,0,.08); transform: translateY(-1px); }
+    .app-mark {
+      width: 44px; height: 44px; flex: 0 0 44px; border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      color: #fff; font-weight: 700; font-size: 14px;
+    }
+    .app-name { font-weight: 600; color: var(--heading); line-height: 1.3; }
+    .app-tech { font-size: 13px; color: var(--muted); }
+    .app-links { font-size: 13px; margin-top: 2px; }
+    .app-links a + a { margin-left: 10px; }
+    .tags { margin-top: 6px; display: flex; flex-wrap: wrap; gap: 4px; }
+    .tag { font-size: 11px; background: var(--bg-soft); border: 1px solid var(--line); border-radius: 10px; padding: 0 7px; color: var(--accent); }
+
+    /* ---------- Skills ---------- */
+    .skill { margin: 0 0 1em; }
+    .skill b { color: var(--heading); }
+
+    footer { text-align: center; color: var(--muted); font-size: 13px; padding: 24px 0 8px; border-top: 1px solid var(--line); margin-top: 3em; }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 1024px) {
+      .paper-box-image { flex-basis: 240px; max-width: 240px; }
+    }
+    @media (max-width: 860px) {
+      #main { grid-template-columns: 1fr; gap: 8px; }
+      .sidebar { position: static; display: flex; gap: 20px; align-items: center; flex-wrap: wrap;
+                 padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+      .author__avatar img { width: 110px; height: 110px; }
+      .author__name { margin-top: 0; }
+      .author__urls { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+      .author__urls li.tagline { flex-basis: 100%; margin-bottom: 0; }
+      .paper-box { flex-direction: column; gap: 1em; }
+      .paper-box-image { flex-basis: auto; max-width: 100%; }
+      .exp { flex-wrap: wrap; }
+      .exp-date { flex-basis: 100%; padding-left: 68px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SVG icon sprites (no external icon fonts needed) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></symbol>
+    <symbol id="i-uni" viewBox="0 0 24 24"><path d="M12 3 1 9l11 6 9-4.91V17h2V9L12 3zM5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></symbol>
+    <symbol id="i-in" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14zM8.34 18.34V10H5.67v8.34h2.67zM7 8.86a1.55 1.55 0 1 0 0-3.1 1.55 1.55 0 0 0 0 3.1zm11.34 9.48v-4.57c0-2.45-.53-4.34-3.4-4.34a2.98 2.98 0 0 0-2.68 1.47h-.04V10h-2.56v8.34h2.67v-4.13c0-1.09.2-2.14 1.55-2.14 1.33 0 1.35 1.25 1.35 2.21v4.06h2.67z"/></symbol>
+    <symbol id="i-gh" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.1-1.46-1.1-1.46-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.58 9.58 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></symbol>
+    <symbol id="i-cv" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></symbol>
+  </svg>
+
+  <!-- ================= NAV ================= -->
+  <div class="masthead">
+    <nav class="masthead__inner" id="site-nav">
+      <a class="home" href="#about-me">Homepage</a>
+      <a href="#about-me">About Me</a>
+      <a href="#news">News</a>
+      <a href="#research">Research</a>
+      <a href="#publications">Publications</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#educations">Educations</a>
+      <a href="#personal">Personal</a>
+    </nav>
+  </div>
+
+  <div id="main" role="main">
+
+    <!-- ================= SIDEBAR ================= -->
+    <aside class="sidebar">
+      <div class="author__avatar">
+        <img src="assets/vip_dp.png" alt="Adnan Haider">
+      </div>
+      <div>
+        <h3 class="author__name">Adnan Haider (乐文)</h3>
+        <p class="author__bio">AI Researcher @ UESTC China</p>
+        <ul class="author__urls">
+          <li class="tagline">Few-shot medical image generation with diffusion &amp; vision-language models.</li>
+          <li><svg class="ico"><use href="#i-pin"/></svg> Chengdu, Sichuan, China</li>
+          <li><svg class="ico"><use href="#i-uni"/></svg> UESTC</li>
+          <li><a href="mailto:adnanjaferi512@outlook.com" style="display:flex;gap:8px"><svg class="ico"><use href="#i-mail"/></svg> Email</a></li>
+          <li><a href="https://www.linkedin.com/in/adnanjaferi512/" target="_blank" rel="noopener" style="display:flex;gap:8px"><svg class="ico"><use href="#i-in"/></svg> LinkedIn</a></li>
+          <li><a href="https://github.com/jaferi512" target="_blank" rel="noopener" style="display:flex;gap:8px"><svg class="ico"><use href="#i-gh"/></svg> GitHub</a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <!-- ================= CONTENT ================= -->
+    <article class="page__content">
+
+      <section id="about-me">
+        <p>I am a Master's researcher in Computer Science at the
+          <a href="https://www.uestc.edu.cn" target="_blank" rel="noopener">University of Electronic Science and Technology of China (UESTC)</a>,
+          Chengdu (GPA 3.96/4.00, graduating July 2027). I specialize in <strong>Generative AI, Computer Vision and Deep Learning for Healthcare</strong>.
+          My thesis investigates <strong>Few-Shot Medical Image Generation Through Semantic Steering of Diffusion Models</strong>,
+          addressing clinical data scarcity through controllable latent manipulation, conditional generation and representation learning.</p>
+
+        <p>Before research, I spent <strong>5 years in industry</strong> as a Senior Software Engineer and App Team Lead, shipping full-stack
+          and mobile products for 20+ clients. I combine cutting-edge AI research with scalable software engineering, with a focus on
+          <strong>medical AI that works beyond the paper</strong>: from research to deployed, efficient models.</p>
+
+        <p>I am currently <strong>seeking a PhD position</strong> and am open to <strong>ML engineering / applied research roles</strong> from 2027.
+          If you are interested in academic cooperation, please feel free to email me at
+          <a href="mailto:adnanjaferi512@outlook.com">adnanjaferi512@outlook.com</a>.</p>
+      </section>
+
+      <!-- ================= NEWS ================= -->
+      <h1 class="section" id="news">🔥 News</h1>
+      <ul class="plain">
+        <li><em class="date">2026.11</em>: 🎉 Paper on lung segmentation for TB detection published in <em>Pak J Med Cardiol Rev</em>, with open-source <a href="https://github.com/jaferi512/tb_lung_segmentation_study" target="_blank" rel="noopener">code</a>.</li>
+        <li><em class="date">2026.11</em>: Started exploring physics-informed, uncertainty-aware models for low-dose cardiac MRI (<a href="https://github.com/jaferi512/lowdose-perfusion-cmr" target="_blank" rel="noopener">repo</a>).</li>
+        <li><em class="date">2026.11</em>: Released a <a href="https://github.com/jaferi512/fewshot-medmnist-benchmark" target="_blank" rel="noopener">few-shot benchmark</a> of fine-tuned CNNs vs frozen foundation models on 4 medical imaging modalities.</li>
+        <li><em class="date">2026</em>: Two papers under review at IEEE-TII and ACM Computing Surveys.</li>
+        <li><em class="date">2025.09</em>: Joined UESTC as a Graduate Research Assistant in Chengdu, China.</li>
+      </ul>
+
+      <!-- ================= RESEARCH ================= -->
+      <h1 class="section" id="research">🔬 Research Projects</h1>
+
+      <div class="paper-box">
+        <div class="paper-box-image"><div>
+          <div class="badge">In progress</div>
+          <div class="paper-thumb" style="background:linear-gradient(135deg,#3a1c71,#d76d77,#ffaf7b)">Few-Shot Brain MRI Generation<small>Latent diffusion · Domain adaptation</small></div>
+        </div></div>
+        <div class="paper-box-text">
+          <p class="paper-title">Domain Adaptation for Few-Shot Brain MRI Generation</p>
+          <p><strong>Adnan Haider</strong> · Master's thesis, UESTC</p>
+          <ul>
+            <li>Semantic steering of diffusion models for few-shot medical image synthesis across MRI, OCT and Fundus.</li>
+            <li>Uses vision-language models (MedSigLIP, MedGemma) and parameter-efficient fine-tuning (LoRA, ACE-LoRA).</li>
+            <li>Work in progress; details will be shared after publication.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="paper-box">
+        <div class="paper-box-image"><div>
+          <div class="badge">In progress</div>
+          <div class="paper-thumb" style="background:linear-gradient(135deg,#7b0d1e,#c0392b,#f39c12)">Low-Dose Perfusion Cardiac MRI<small>Physics-informed · Uncertainty-aware</small></div>
+        </div></div>
+        <div class="paper-box-text">
+          <p class="paper-title"><a href="https://github.com/jaferi512/lowdose-perfusion-cmr" target="_blank" rel="noopener">Physics-Informed, Uncertainty-Aware Analysis of Low-Dose Myocardial Perfusion MRI</a></p>
+          <p><a href="https://github.com/jaferi512/lowdose-perfusion-cmr" target="_blank" rel="noopener"><strong>Code</strong></a> · Python · NumPy/SciPy · pydicom</p>
+          <ul>
+            <li>First-pass perfusion MRI (10 patients, rest + stress): contour curves, perfusion reserve and a two-compartment kinetic model.</li>
+            <li>Simulates reduced gadolinium doses and checks calibration of fit uncertainty.</li>
+            <li>First finding: standard fits give error bars that are too narrow at full dose and only reach nominal coverage at low dose by becoming very wide.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="paper-box">
+        <div class="paper-box-image"><div>
+          <div class="badge">Benchmark</div>
+          <div class="paper-thumb" style="background:linear-gradient(135deg,#0f2027,#2c5364,#3fa7a0)">How Few Labels Do You Need?<small>DINOv2 · CLIP · ResNet-18</small></div>
+        </div></div>
+        <div class="paper-box-text">
+          <p class="paper-title"><a href="https://github.com/jaferi512/fewshot-medmnist-benchmark" target="_blank" rel="noopener">Few-Shot MedMNIST Benchmark</a></p>
+          <p><a href="https://github.com/jaferi512/fewshot-medmnist-benchmark" target="_blank" rel="noopener"><strong>Code</strong></a> · PyTorch · Hugging Face · scikit-learn</p>
+          <ul>
+            <li>Fine-tuned ResNet-18 vs frozen DINOv2 / CLIP vs classical features on 4 medical imaging modalities.</li>
+            <li>Paired draws, 95% confidence intervals, 400 runs.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- ================= PUBLICATIONS ================= -->
+      <h1 class="section" id="publications">📝 Publications</h1>
+
+      <div class="paper-box">
+        <div class="paper-box-image"><div>
+          <div class="badge">PJMCR 2026</div>
+          <div class="paper-thumb" style="background:linear-gradient(135deg,#1e3c72,#2a5298,#6dd5ed)">TB Detection on Chest X-rays<small>U-Net (Dice 0.975) + ResNet-18</small></div>
+        </div></div>
+        <div class="paper-box-text">
+          <p><a class="paper-title" href="https://pakjmcr.com/index.php/1/article/view/1834" target="_blank" rel="noopener">Accurate lung segmentation does not improve deep learning detection of tuberculosis on chest radiographs: a controlled U-Net and ResNet-18 study</a><br>
+            <strong>Adnan Haider</strong>, I. Ullah, S. Hakeem, K. Ali</p>
+          <p><a href="https://pakjmcr.com/index.php/1/article/view/1834" target="_blank" rel="noopener"><strong>Paper</strong></a> | <a href="https://github.com/jaferi512/tb_lung_segmentation_study" target="_blank" rel="noopener"><strong>Code</strong></a></p>
+          <ul>
+            <li>Controlled study: leakage-free 5-fold CV, DeLong test and Grad-CAM analysis.</li>
+            <li>Shows that accurate lung masks do not, by themselves, improve TB classification.</li>
+          </ul>
+        </div>
+      </div>
+
+      <ul class="plain">
+        <li><code class="venue">IEEE-TII (Under Review)</code> Masked Implicit Neural Representation, S. Zheng, W. Zhang, C. Tian, <strong>Adnan Haider</strong>, D. Han, C. Zhang, K. Liu, L.-H. Lee, C. Qin</li>
+        <li><code class="venue">ACM-CSUR (Under Review)</code> Sora as a World Model? A Complete Survey on Text-to-Video Generation, F. D. Puspitasari, C. Zhang, <strong>Adnan Haider</strong>, N. U. Eman, O. Amin, Alexis, M. Umair, J. Zheng, S. Zheng, L.-H. Lee, C. Qin, T.-H. Kim, C. S. Hong, Y. Yang, H. T. Shen</li>
+      </ul>
+
+      <!-- ================= EXPERIENCE ================= -->
+      <h1 class="section" id="experience">💼 Experience</h1>
+      <div>
+        <div class="exp">
+          <a class="exp-logo" href="https://www.uestc.edu.cn" target="_blank" rel="noopener" style="background:#004098"><img src="assets/logo-uestc.png" alt="UESTC"></a>
+          <div class="exp-body">
+            <div class="exp-role">Graduate Research Assistant</div>
+            <div class="exp-meta"><a href="https://www.uestc.edu.cn" target="_blank" rel="noopener">UESTC</a> · Chengdu, China</div>
+          </div>
+          <div class="exp-date">Sept 2025 — Present</div>
+        </div>
+        <div class="exp">
+          <a class="exp-logo" href="https://www.buzznog.com" target="_blank" rel="noopener" style="background:#222">BZ</a>
+          <div class="exp-body">
+            <div class="exp-role">Senior Software Engineer</div>
+            <div class="exp-meta"><a href="https://www.buzznog.com" target="_blank" rel="noopener">Buzznog LLC</a> · Texas, USA (Remote)</div>
+          </div>
+          <div class="exp-date">Dec 2023 — Aug 2025</div>
+        </div>
+        <div class="exp">
+          <a class="exp-logo" href="https://www.ropstam.com" target="_blank" rel="noopener" style="background:#ff4500">RS</a>
+          <div class="exp-body">
+            <div class="exp-role">App Team Lead &amp; Sr. React Native Developer</div>
+            <div class="exp-meta"><a href="https://www.ropstam.com" target="_blank" rel="noopener">Ropstam Solutions Inc.</a> · Islamabad, Pakistan</div>
+          </div>
+          <div class="exp-date">Oct 2021 — Oct 2023</div>
+        </div>
+        <div class="exp">
+          <a class="exp-logo" href="https://pearlsol.com" target="_blank" rel="noopener"><img src="assets/logo-pearl.jpg" alt="Pearl Solutions"></a>
+          <div class="exp-body">
+            <div class="exp-role">React Native Developer</div>
+            <div class="exp-meta"><a href="https://pearlsol.com" target="_blank" rel="noopener">Pearl Solutions Pvt Ltd.</a> · Lahore, Pakistan</div>
+          </div>
+          <div class="exp-date">Dec 2019 — Oct 2021</div>
+        </div>
+      </div>
+
+      <!-- ================= PROJECTS ================= -->
+      <h1 class="section" id="projects">📱 Projects</h1>
+      <p>Production mobile apps I built or led, published on Google Play and the App Store.</p>
+      <div class="apps" id="apps"></div>
+
+      <!-- ================= SKILLS ================= -->
+      <h1 class="section" id="skills">⚙️ Professional Skills</h1>
+      <p class="skill"><b>Core AI &amp; Vision:</b> Latent Diffusion Models (Stable Diffusion, DDPM), Vision-Language Models (MedSigLIP, MedGemma, BLIP, CLIP), Few-Shot Cross-Domain Medical Synthesis (MRI, OCT, Fundus), Parameter-Efficient Fine-Tuning (LoRA, ACE-LoRA), Graph Neural Networks.</p>
+      <p class="skill"><b>Frameworks &amp; Compute:</b> PyTorch, TensorFlow, Hugging Face (Diffusers, Transformers), OpenCV, CUDA, NVIDIA RTX 4090, Linux/Bash, Git.</p>
+      <p class="skill"><b>Evaluation &amp; Research Tools:</b> FID, KID, CLIP Score, SSIM, Latent Semantic Analysis, Scientific Writing &amp; Manuscript Preparation (LaTeX / Overleaf).</p>
+      <p class="skill"><b>Software Engineering:</b> TypeScript, JavaScript, React, React Native, Node.js, Django, GraphQL, PostgreSQL, MySQL, Docker, AWS, CI/CD, code review &amp; team leadership.</p>
+
+      <!-- ================= EDUCATION ================= -->
+      <h1 class="section" id="educations">📖 Educations</h1>
+      <ul class="plain">
+        <li><em class="date">2025.09 - 2027.07</em>, Master of Computer Science, University of Electronic Science and Technology of China (UESTC), Chengdu. GPA 3.96/4.00.</li>
+        <li><em class="date">2015 - 2019</em>, B.S. in Computer Science, GC University Faisalabad, Pakistan.</li>
+      </ul>
+
+      <!-- ================= PERSONAL ================= -->
+      <h1 class="section" id="personal">🎖 Certificates, Volunteering &amp; Languages</h1>
+      <ul class="plain">
+        <li><strong>Certificates:</strong> Web Design and Development; Office Management; Participant in Scout Leadership Camp (Ghora Gali, Murree).</li>
+        <li><strong>Volunteer:</strong> Certificate of Blood Donation from Ali Zaib Foundation.</li>
+        <li><strong>Languages:</strong> English (Professional, C2), Urdu (Native), Punjabi (Fluent, C2).</li>
+      </ul>
+
+      <footer>© <span id="year"></span> Adnan Haider · Last updated December 2026</footer>
+    </article>
+  </div>
+
+  <script>
+    // ---- Mobile app projects (edit this list to add/remove apps) ----
+    var apps = [
+      { name: "Rolling Loud", tech: "React Native", mark: "RL", color: "#e63946", android: "https://play.google.com/store/apps/details?id=com.buzznog.catalyst.RollingLoud&hl=en", ios: "https://apps.apple.com/pk/app/rolling-loud/id1231871120", tags: ["React Native", "AWS", "Segment", "OneSignal", "Unity"] },
+      { name: "Entrenador Vocal - Clases de canto", tech: "React Native with IAP", mark: "EV", color: "#f4a261", android: "https://play.google.com/store/apps/details?id=com.vocal_trainer", ios: "https://apps.apple.com/us/app/entrenador-vocal-canto/id1469621336", tags: ["React Native", "RevenueCat", "Google Ads", "OneSignal"] },
+      { name: "Singing Lessons", tech: "React Native with IAP", mark: "SL", color: "#2a9d8f", android: "https://play.google.com/store/apps/details?id=app.singinglessons.vocalcoach", ios: "https://apps.apple.com/us/app/singing-lessons-sing/id6504427417", tags: ["React Native", "RevenueCat", "Google Ads", "OneSignal"] },
+      { name: "sBAU", tech: "React Native", mark: "SB", color: "#264653", android: "https://play.google.com/store/apps/details?id=com.joinbau.bau&hl=en&gl=US", ios: "https://apps.apple.com/au/app/sbau/id1627912809", tags: ["Expo", "React Native", "Laravel", "Business"] },
+      { name: "S2O Festival", tech: "React Native", mark: "S2O", color: "#1d3557", android: "https://play.google.com/store/apps/details?id=com.buzznog.catalyst.s2o", ios: "https://apps.apple.com/us/app/s2o/id1500630507", tags: ["React Native", "AWS", "Segment", "OneSignal"] },
+      { name: "Listener Kids", tech: "React Native with IAP", mark: "LK", color: "#457b9d", android: "https://play.google.com/store/apps/details?id=com.listenerkids", ios: "https://apps.apple.com/us/app/listener-kids/id1631373640", tags: ["React Native", "IAP", "Node.js"] },
+      { name: "California Roots Festival", tech: "React Native", mark: "CR", color: "#6aa9ab", android: "https://play.google.com/store/apps/details?id=com.buzznog.catalyst.californiaroots", ios: "https://apps.apple.com/us/app/california-roots/id1498554573", tags: ["React Native", "AWS", "Segment", "OneSignal"] },
+      { name: "Everwild Music Festival", tech: "React Native", mark: "EW", color: "#b5179e", android: "https://play.google.com/store/apps/details?id=com.buzznog.catalyst.everwild", ios: "https://apps.apple.com/us/app/everwild-music-festival/id1636864398", tags: ["React Native", "AWS", "Segment", "OneSignal"] },
+      { name: "Reggae Rise Up", tech: "React Native", mark: "RR", color: "#2a9d8f", android: "https://play.google.com/store/apps/details?id=com.buzznog.catalyst.reggaeriseupflorida", ios: "https://apps.apple.com/us/app/reggae-rise-up/id1589651358", tags: ["React Native", "AWS", "Segment", "OneSignal"] },
+      { name: "Holo Holo Festival", tech: "React Native", mark: "HH", color: "#f4a261", android: "https://play.google.com/store/apps/details?id=com.buzznog.catalyst.holoholo", ios: "https://apps.apple.com/us/app/holo-holo-music-festival/id1672965905", tags: ["React Native", "AWS", "Segment", "OneSignal"] },
+      { name: "Hill Country Film Festival", tech: "React Native", mark: "HC", color: "#e76f51", android: "https://play.google.com/store/apps/details?id=com.buzznog.catalyst.hillcountryfilmfest", ios: "https://apps.apple.com/us/app/hcff/id1499886918", tags: ["React Native", "AWS", "Segment", "OneSignal"] }
+    ];
+
+    var box = document.getElementById("apps");
+    apps.forEach(function (a) {
+      var el = document.createElement("div");
+      el.className = "app";
+      el.innerHTML =
+        '<div class="app-mark" style="background:' + a.color + '">' + a.mark + '</div>' +
+        '<div>' +
+          '<div class="app-name">' + a.name + '</div>' +
+          '<div class="app-tech">' + a.tech + '</div>' +
+          '<div class="app-links">' +
+            (a.android ? '<a href="' + a.android + '" target="_blank" rel="noopener">Google Play ↗</a>' : '') +
+            (a.ios ? '<a href="' + a.ios + '" target="_blank" rel="noopener">App Store ↗</a>' : '') +
+          '</div>' +
+          '<div class="tags">' + a.tags.map(function (t) { return '<span class="tag">' + t + '</span>'; }).join('') + '</div>' +
+        '</div>';
+      box.appendChild(el);
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Highlight the nav link of the section in view
+    var links = document.querySelectorAll("#site-nav a:not(.home)");
+    var targets = Array.prototype.map.call(links, function (l) { return document.querySelector(l.getAttribute("href")); });
+    function onScroll() {
+      var pos = window.scrollY + 120, current = 0;
+      targets.forEach(function (t, i) { if (t && t.offsetTop <= pos) current = i; });
+      links.forEach(function (l, i) { l.classList.toggle("active", i === current); });
+    }
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+  </script>
+</body>
+</html>
